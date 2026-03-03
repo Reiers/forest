@@ -176,6 +176,9 @@ pub enum Height {
     Tock,
     TockFix,
     GoldenWeek,
+    /// FIP-XXXX Daybreak: Restore Equal Sector Quality and Burn Mining Reserve.
+    /// Linear VDWM transition from 10x to 1x over 12 months + mining reserve burn.
+    Daybreak,
 }
 
 impl From<Height> for NetworkVersion {
@@ -216,6 +219,7 @@ impl From<Height> for NetworkVersion {
             Height::Tock => NetworkVersion::V26,
             Height::TockFix => NetworkVersion::V26,
             Height::GoldenWeek => NetworkVersion::V27,
+            Height::Daybreak => NetworkVersion::V28,
         }
     }
 }
@@ -639,7 +643,7 @@ mod tests {
     fn heights_are_present(height_infos: &HashMap<Height, HeightInfo>) {
         /// These are required heights that need to be defined for all networks, for, e.g., conformance
         /// with `Filecoin.StateGetNetworkParams` RPC method.
-        const REQUIRED_HEIGHTS: [Height; 30] = [
+        const REQUIRED_HEIGHTS: [Height; 31] = [
             Height::Breeze,
             Height::Smoke,
             Height::Ignition,
@@ -670,6 +674,7 @@ mod tests {
             Height::TukTuk,
             Height::Teep,
             Height::GoldenWeek,
+            Height::Daybreak,
         ];
 
         for height in &REQUIRED_HEIGHTS {

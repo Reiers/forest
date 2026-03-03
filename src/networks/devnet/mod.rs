@@ -164,6 +164,11 @@ pub static HEIGHT_INFOS: LazyLock<HashMap<Height, HeightInfo>> = LazyLock::new(|
             get_upgrade_height_from_env("FOREST_GOLDEN_WEEK_HEIGHT").unwrap_or(9999999999),
             get_bundle_cid("v17.0.0")
         ),
+        // FIP-XXXX Daybreak: configurable via FOREST_DAYBREAK_HEIGHT env var
+        make_height!(
+            Daybreak,
+            get_upgrade_height_from_env("FOREST_DAYBREAK_HEIGHT").unwrap_or(9999999999)
+        ),
     ])
 });
 

@@ -28,6 +28,9 @@ mod nv24;
 mod nv25;
 mod nv26fix;
 mod nv27;
+// TODO(daybreak): Remove allow(dead_code) when migration is wired into get_migrations()
+#[allow(dead_code)]
+mod nv28;
 mod type_migrations;
 
 type RunMigration<DB> = fn(&ChainConfig, &Arc<DB>, &Cid, ChainEpoch) -> anyhow::Result<Cid>;
@@ -48,6 +51,8 @@ where
                 (Height::TukTuk, nv24::run_migration::<DB>),
                 (Height::Teep, nv25::run_migration::<DB>),
                 (Height::GoldenWeek, nv27::run_migration::<DB>),
+                // TODO(daybreak): Uncomment when v18 actors bundle is built
+                // (Height::Daybreak, nv28::run_migration::<DB>),
             ]
         }
         NetworkChain::Calibnet => {
@@ -65,12 +70,16 @@ where
                 (Height::Teep, nv25::run_migration::<DB>),
                 (Height::TockFix, nv26fix::run_migration::<DB>),
                 (Height::GoldenWeek, nv27::run_migration::<DB>),
+                // TODO(daybreak): Uncomment when v18 actors bundle is built
+                // (Height::Daybreak, nv28::run_migration::<DB>),
             ]
         }
         NetworkChain::Butterflynet => {
             vec![
                 (Height::Teep, nv25::run_migration::<DB>),
                 (Height::GoldenWeek, nv27::run_migration::<DB>),
+                // TODO(daybreak): Uncomment when v18 actors bundle is built
+                // (Height::Daybreak, nv28::run_migration::<DB>),
             ]
         }
         NetworkChain::Devnet(_) => {
@@ -84,6 +93,8 @@ where
                 (Height::TukTuk, nv24::run_migration::<DB>),
                 (Height::Teep, nv25::run_migration::<DB>),
                 (Height::GoldenWeek, nv27::run_migration::<DB>),
+                // TODO(daybreak): Uncomment when v18 actors bundle is built
+                // (Height::Daybreak, nv28::run_migration::<DB>),
             ]
         }
     }

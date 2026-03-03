@@ -92,6 +92,9 @@ pub static HEIGHT_INFOS: LazyLock<HashMap<Height, HeightInfo>> = LazyLock::new(|
         make_height!(Tock, 4_878_840 + EPOCHS_IN_DAY * 90),
         // Wed 24 Sep 23:00:00 UTC 2025
         make_height!(GoldenWeek, 5_348_280, get_bundle_cid("v17.0.0")),
+        // FIP-XXXX Daybreak: Restore Equal Sector Quality and Burn Mining Reserve
+        // Height TBD — placeholder far-future epoch
+        make_height!(Daybreak, 9_999_999_999),
     ])
 });
 
